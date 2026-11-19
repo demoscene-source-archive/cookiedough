@@ -194,7 +194,8 @@ void Polar_BlitA(uint32_t *pDest, const uint32_t *pSrc, bool inverse /* = false 
 				Polar_Blit_TileA(pDest, pSrc, s_pInvMap, tileSize, tY, tX);
 	}
 
-	CKD_FLANDERS(_mm_sfence();)
+	// FIXME: not necessary because Polar_Blit_TileA() does not do non-temporal stores (it should)
+	// CKD_FLANDERS(_mm_sfence();)
 }
 
 void Polar_Blit_2x2(uint32_t *pDest, const uint32_t *pSrc, bool inverse /* = false */)
