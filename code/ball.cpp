@@ -184,9 +184,9 @@ static void vball_ray_beams(uint32_t *pDest, int curX, int curY, int dX, int dY)
 	const auto beamB = beamCol & 0xff;        
 
 	// NTSC weights
-	constexpr unsigned mulR = unsigned(0.0722f*65536.f);
+	constexpr unsigned mulB = unsigned(0.0722f*65536.f);
 	constexpr unsigned mulG = unsigned(0.7152f*65536.f);
-	constexpr unsigned mulB = unsigned(0.2126f*65536.f);
+	constexpr unsigned mulR = unsigned(0.2126f*65536.f);
 
 	// FIXME: this is obviously a pre-Revision hack, do this in fixed point please
 	const unsigned luminosity = ((beamR*mulR) >> 16) + ((beamG*mulG) >> 16) + ((beamB*mulB) >> 16);
